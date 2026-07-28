@@ -1,2 +1,2 @@
-class AccountNotFound(Exception):
+class AccountNotFoundError(Exception):
     pass

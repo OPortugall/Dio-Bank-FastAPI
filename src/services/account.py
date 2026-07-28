@@ -6,6 +6,11 @@ from src.schemas.account import AccountIn
 
 
 class AccountService:
+
+    async def read_all(self, limit: int, skip: int = 0) -> list[Record]:
+        query = accounts.select().limit(limit).offset(skip)
+        return await database.fetch_all(query)
+
     async def create(self, account: AccountIn) -> Record:
         command = accounts.insert().values(
             user_id=account.user_id, balance=account.balance

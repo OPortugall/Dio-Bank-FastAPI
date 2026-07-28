@@ -15,7 +15,7 @@ async def lifespan(app: FastAPI):
     await database.disconnect()
 
 
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 
 app.include_router(auth.router, tags=["auth"])
 app.include_router(account.router, tags=["account"])
